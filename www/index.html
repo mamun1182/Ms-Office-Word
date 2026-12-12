@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>বাংলা ওয়ার্ড অফিস</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- কুইক অ্যাক্সেস টপ বার -->
+  <header class="top-bar">
+    <div class="top-left">
+      <span class="app-badge">W</span>
+      <input type="text" id="docTitle" value="নতুন ডকুমেন্ট" aria-label="ডকুমেন্টের নাম" />
+    </div>
+    <div class="top-actions">
+      <button class="q-btn" id="undoBtn" title="Undo">↩</button>
+      <button class="q-btn" id="redoBtn" title="Redo">↪</button>
+      <button class="q-btn save-btn" id="saveLocalBtn" title="সেভ">💾 সেভ</button>
+      <button class="q-btn docx-btn" id="exportDocxBtn" title="DOCX এক্সপোর্ট">📘 DOCX</button>
+      <button class="q-btn pdf-btn" id="exportPdfBtn" title="PDF এক্সপোর্ট">📕 PDF</button>
+    </div>
+  </header>
+
+  <!-- MS Word-এর মতো রিবন ট্যাব -->
+  <nav class="ribbon-tabs">
+    <button class="tab-btn" data-tab="file">ফাইল</button>
+    <button class="tab-btn active" data-tab="home">হোম</button>
+    <button class="tab-btn" data-tab="insert">ইনসার্ট</button>
+    <button class="tab-btn" data-tab="layout">পেজ লেআউট</button>
+  </nav>
+
+  <!-- রিবন টুলবার প্যানেল -->
+  <section class="ribbon-panel">
+    <!-- ফাইল ট্যাব -->
+    <div class="tab-content" id="tab-file">
+      <button class="tool-btn" id="newDocBtn">📄 নতুন ফাইল</button>
+      <button class="tool-btn" id="myDocsBtn">🗂️ সেভ করা ফাইল</button>
+      <label class="tool-btn file-label">
+        📂 DOCX খুলুন
+        <input type="file" id="openDocxInput" accept=".docx" hidden />
+      </label>
+      <button class="tool-btn" id="templatesBtn">⚖️ আইনি টেমপ্লেট</button>
+    </div>
+
+    <!-- হোম ট্যাব -->
+    <div class="tab-content active" id="tab-home">
+      <select id="fontFamilySelect" class="tool-select" title="ফন্ট">
+        <option value="Noto Sans Bengali, SolaimanLipi, sans-serif">বাংলা (স্ট্যান্ডার্ড)</option>
+        <option value="Kalpurush, Vrinda, sans-serif">বাংলা (কালপুরুষ)</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Courier New', monospace">Courier New</option>
+      </select>
+
+      <select id="headingSelect" class="tool-select" title="স্টাইল">
+        <option value="P">সাধারণ লেখা</option>
+        <option value="H1">শিরোনাম ১ (H1)</option>
+        <option value="H2">শিরোনাম ২ (H2)</option>
+        <option value="H3">শিরোনাম ৩ (H3)</option>
+      </select>
+
+      <select id="fontSizeSelect" class="tool-select" title="ফন্ট সাইজ">
+        <option value="2">১০ pt</option>
+        <option value="3" selected>১২ pt</option>
+        <option value="4">১৪ pt</option>
+        <option value="5">১৮ pt</option>
+        <option value="6">২৪ pt</option>
+        <option value="7">৩৬ pt</option>
+      </select>
+
+      <button class="tool-btn fmt-btn" data-cmd="bold"><b>B</b></button>
+      <button class="tool-btn fmt-btn" data-cmd="italic"><i>I</i></button>
+      <button class="tool-btn fmt-btn" data-cmd="underline"><u>U</u></button>
+      <button class="tool-btn fmt-btn" data-cmd="strikeThrough"><s>S</s></button>
+
+      <label class="color-wrap" title="লেখার রঙ">A
+        <input type="color" id="foreColorInput" value="#000000" />
+      </label>
+      <label class="color-wrap" title="হাইলাইট">🖍
+        <input type="color" id="hiliteColorInput" value="#ffff00" />
+      </label>
+
+      <button class="tool-btn fmt-btn" data-cmd="justifyLeft" title="বাম">⬅</button>
+      <button class="tool-btn fmt-btn" data-cmd="justifyCenter" title="মাঝে">⬌</button>
+      <button class="tool-btn fmt-btn" data-cmd="justifyRight" title="ডান">➡</button>
+      <button class="tool-btn fmt-btn" data-cmd="justifyFull" title="সমান (Justify)">☰</button>
+
+      <button class="tool-btn fmt-btn" data-cmd="insertUnorderedList" title="বুলেট">• তালিকা</button>
+      <button class="tool-btn fmt-btn" data-cmd="insertOrderedList" title="নম্বর">১. তালিকা</button>
+      <button class="tool-btn fmt-btn" data-cmd="removeFormat" title="ফরম্যাট মুছুন">🧹</button>
+    </div>
+
+    <!-- ইনসার্ট ট্যাব -->
+    <div class="tab-content" id="tab-insert">
+      <button class="tool-btn" id="insertTableBtn">📊 টেবিল</button>
+      <label class="tool-btn file-label">
+        🖼️ ছবি
+        <input type="file" id="insertImgInput" accept="image/*" hidden />
+      </label>
+      <button class="tool-btn" id="insertHrBtn">➖ দাগ</button>
+      <button class="tool-btn" id="insertPageBreakBtn">📃 পেজ ব্রেক</button>
+      <button class="tool-btn" id="insertDateBtn">📅 আজকের তারিখ</button>
+      <button class="tool-btn" id="insertSignBtn">✍️ স্বাক্ষর ঘর</button>
+    </div>
+
+    <!-- পেজ লেআউট ট্যাব -->
+    <div class="tab-content" id="tab-layout">
+      <select id="paperSizeSelect" class="tool-select">
+        <option value="a4" selected>A4 পেজ (210×297mm)</option>
+        <option value="legal">Legal / আদালত (216×356mm)</option>
+        <option value="letter">Letter (216×279mm)</option>
+      </select>
+
+      <select id="marginSelect" class="tool-select">
+        <option value="normal" selected>সাধারণ মার্জিন (১ ইঞ্চি)</option>
+        <option value="narrow">কম মার্জিন (০.৫ ইঞ্চি)</option>
+        <option value="stamp">স্ট্যাম্প পেপার (উপরে ৩.৫ ইঞ্চি খালি)</option>
+      </select>
+
+      <select id="lineHeightSelect" class="tool-select">
+        <option value="1.4">লাইন স্পেস: ১.১৫</option>
+        <option value="1.7" selected>লাইন স্পেস: ১.৫</option>
+        <option value="2.1">লাইন স্পেস: ২.০</option>
+      </select>
+
+      <select id="zoomSelect" class="tool-select">
+        <option value="0.65">জুম: ৬৫%</option>
+        <option value="0.85">জুম: ৮৫%</option>
+        <option value="1" selected>জুম: ১০০%</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- মূল সাদা কাগজ (ওয়ার্কস্পেস) -->
+  <main class="workspace" id="workspace">
+    <div id="editorPage" class="paper size-a4 margin-normal" contenteditable="true" spellcheck="false">
+      <h2 style="text-align: center;">শিরোনাম লিখুন</h2>
+      <p>এখানে আপনার বাংলা বা ইংরেজি ডকুমেন্ট লেখা শুরু করুন। উপরের <b>ফাইল → আইনি টেমপ্লেট</b> থেকে হলফনামা, বায়নানামা, লিগ্যাল নোটিশ বা দরখাস্ত এক ক্লিকে বসাতে পারবেন এবং কাজ শেষে <b>DOCX</b> বা <b>PDF</b> হিসেবে সেভ করতে পারবেন।</p>
+    </div>
+  </main>
+
+  <!-- নিচের স্ট্যাটাস বার -->
+  <footer class="status-bar">
+    <span id="wordCountLabel">শব্দ: ০ | অক্ষর: ০</span>
+    <span id="saveStatusLabel">প্রস্তুত</span>
+  </footer>
+
+  <!-- মডাল: সেভ করা ফাইল / টেমপ্লেট / টেবিল -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">তালিকা</h3>
+        <button id="closeModalBtn" class="close-btn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- অফলাইন লাইব্রেরিসমূহ -->
+  <script src="vendor/docx.js"></script>
+  <script src="vendor/mammoth.js"></script>
+  <script src="vendor/jspdf.js"></script>
+  <script src="vendor/html2canvas.js"></script>
+  <script src="vendor/cap-bridge.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

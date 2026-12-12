@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans Bengali", "SolaimanLipi", system-ui, sans-serif;
+  background: #e3e7ed;
+  color: #1e242b;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* কুইক অ্যাক্সেস বার */
+.top-bar {
+  background: #185abd;
+  color: #fff;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-badge {
+  background: #fff;
+  color: #185abd;
+  font-weight: 900;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#docTitle {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  min-width: 80px;
+  outline: none;
+}
+
+.top-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.q-btn {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-btn { background: #107c41; }
+.docx-btn { background: #0d47a1; }
+.pdf-btn  { background: #c62828; }
+
+/* রিবন ট্যাব */
+.ribbon-tabs {
+  background: #104596;
+  display: flex;
+  padding: 0 8px;
+  gap: 4px;
+}
+
+.tab-btn {
+  background: transparent;
+  color: #dbe8ff;
+  border: none;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #f3f5f8;
+  color: #185abd;
+}
+
+/* রিবন টুলবার */
+.ribbon-panel {
+  background: #f3f5f8;
+  border-bottom: 1px solid #cbd2dc;
+  padding: 7px 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tab-content {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-content.active {
+  display: flex;
+}
+
+.tool-btn, .tool-select {
+  background: #ffffff;
+  border: 1px solid #cfd6df;
+  color: #222;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tool-btn.active-fmt {
+  background: #d2e3fc;
+  border-color: #185abd;
+  color: #0d47a1;
+}
+
+.color-wrap {
+  background: #fff;
+  border: 1px solid #cfd6df;
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 13px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.color-wrap input {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* ওয়ার্কস্পেস ও কাগজ */
+.workspace {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.paper {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+  outline: none;
+  line-height: 1.7;
+  font-size: 14px;
+  transform-origin: top center;
+  word-wrap: break-word;
+}
+
+.size-a4     { width: 794px; min-height: 1123px; }
+.size-legal  { width: 816px; min-height: 1344px; }
+.size-letter { width: 816px; min-height: 1056px; }
+
+.margin-normal { padding: 72px; }
+.margin-narrow { padding: 36px; }
+.margin-stamp  { padding: 300px 72px 72px 72px; border-top: 2px dashed #b0bec5; }
+
+.paper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+
+.paper td, .paper th {
+  border: 1px solid #333;
+  padding: 6px 8px;
+  min-width: 40px;
+}
+
+.paper img {
+  max-width: 100%;
+  height: auto;
+  margin: 8px 0;
+}
+
+.page-break {
+  border: none;
+  border-top: 2px dashed #185abd;
+  margin: 18px 0;
+  page-break-after: always;
+}
+
+/* স্ট্যাটাস বার */
+.status-bar {
+  background: #185abd;
+  color: #eef4ff;
+  font-size: 12px;
+  padding: 5px 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* মডাল */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal-box {
+  background: #fff;
+  width: 100%;
+  max-width: 460px;
+  max-height: 82vh;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #185abd;
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doc-row {
+  border: 1px solid #d5dce6;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-row small { color: #5f6b7a; display: block; }
+.doc-actions { display: flex; gap: 6px; }
+.btn-sm { padding: 5px 9px; border-radius: 5px; border: none; color: #fff; cursor: pointer; font-size: 12px; }
+.btn-open { background: #185abd; }
+.btn-del  { background: #c62828; }
+
+.hidden { display: none !important; }
